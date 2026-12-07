@@ -7,3 +7,5 @@ test_mono_*/
 test_pseudobidomain_*/
 *_sim_results/
 sb3901/OUTPUT_*/
+__pycache__/
+.ipynb_checkpoints/

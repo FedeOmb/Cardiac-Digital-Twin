@@ -1,0 +1,316 @@
+sysop@uni-be-03:/data/Cardiac-Digital-Twin$ cd src
+sysop@uni-be-03:/data/Cardiac-Digital-Twin/src$ python personalise_to_QRS.py
+anatomy_subject_name:  sb4301
+ecg_subject_name:  sb4301
+Caution, all the hyper-parameters are set assuming resolutions of 1000 Hz in all time
+-series.
+Script directory: /data/Cardiac-Digital-Twin/src
+Working directory: /data/Cardiac-Digital-Twin/src
+All imports done!
+Step 2: Create Cellular Electrophysiology model, using a ToROrd APD dictionary.
+Initialising Cellular model
+Step 3: Generate a cardiac geometry that can run the Eikonal.
+Reading geometry
+/data/Cardiac-Digital-Twin/src/utils.py:557: UserWarning: Careful! Ventricular field
+ab_cut has an error in the ranges, but within the tolerace!
+(Error is small) Ranges of ventricular field ab_cut are not as expected!
+Expected range was [0.0, 1.0], given values ranged from 0.0005482862470672 to 1.0
+  warn('Careful! Ventricular field ' + vc_name + ' has an error in the ranges, but wi
+thin the tolerace!'
+/data/Cardiac-Digital-Twin/src/utils.py:568: UserWarning: (Error too large) Ranges of
+ ventricular field rt are not as expected!
+Expected range was [-1.0, 1.0], given values ranged from 1.16459669e-08 to 0.99999934
+43489075
+  warn('(Error too large) Ranges of ventricular field ' + vc_name + ' are not as expe
+cted!\nExpected range was '
+Precomputing Eikonal adjacentcies
+Check all nodes in the LV surface are connected
+Remomve this many nodes: 11
+Check all nodes in the RV surface are connected
+Remomve this many nodes: 0
+mean_error  0.0
+Function get_node_fibre_sheet_normal() returns a node field where each entry includes
+ the components in the fibre direction, the sheet, then normal, rather than the origi
+nal fibre_fibre, fibre_sheet and fibre_normal vectors!
+Check all nodes are connected
+Remomve this many nodes: 0
+Defining dense and sparse regions in the endocardium using ventricular coordinates
+hey, check this
+Step 4: Create rule-based Purkinje network using ventricular coordinates.
+Generating Purkinje tree
+purkinje_max_ab_cut_threshold  0.8
+Inside generate_candidate_root_nodes_in_cavity
+Inside generate_candidate_root_nodes_in_cavity
+Generating Purkinje tree
+lv_candidate_root_node_meta_index  (24,)
+
+rv_candidate_root_node_meta_index  [   2   13   31   65   75   83  105  123  286  369
+  467  605  711  785
+ 1214 1424 3451 3456 3503 3873 4174]
+warn_2: np.unique(path_to_node)  (40,) (39,)
+warn_2: np.unique(path_to_node)  (41,) (40,)
+destination_index  3950
+destination_index  1329
+warn_2: np.unique(path_to_node)  (57,) (56,)
+destination_index  1536
+Check LV completion:  0
+Check RV completion:  0
+Initialising ConductionSystem
+Number of candidate root nodes:  (45,)
+Write out Purkinje as VTK  sb4301_LV_Purkinje  , at  /data/Cardiac-Digital-Twin/cardi
+ac-data/meta_data/results_test/personalisation_data/sb4301/qrs_stepFunction/Jun_2026/
+checkpoint/
+root_node_meta_index.shape[0]  45
+nb_candidate_root_nodes  45
+Write out root nodes as CSV  sb4301_LV_root_nodes.csv  , at  /data/Cardiac-Digital-Tw
+in/cardiac-data/meta_data/results_test/personalisation_data/sb4301/qrs_stepFunction/J
+un_2026/checkpoint/
+Write out Purkinje as VTK  sb4301_RV_Purkinje  , at  /data/Cardiac-Digital-Twin/cardi
+ac-data/meta_data/results_test/personalisation_data/sb4301/qrs_stepFunction/Jun_2026/
+checkpoint/
+Write out root nodes as CSV  sb4301_RV_root_nodes.csv  , at  /data/Cardiac-Digital-Tw
+in/cardiac-data/meta_data/results_test/personalisation_data/sb4301/qrs_stepFunction/J
+un_2026/checkpoint/
+Step 5: Create propagation model instance.
+Initialising Propagation
+Step 6: Create ECG calculation method.
+Initialising EP
+Step 7: Create ECG calculation method. Using step function.
+clinical_ecg_raw  (8, 444)
+clinical_ecg_raw  (8, 444)
+clinical_qrs_raw_trimmed  (8, 200)
+Initialising ECG calculation
+Step 8: Define instance of the simulation method.
+Initialising Simulator
+Step 9: Define Adapter to translate between theta and parameters.
+Caution: these rules have only been enabled for the inferred parameters!
+Initialising Adapter
+Step 10: Define the discrepancy metric.
+Step 11: Create evaluator_ecg.
+Initialising Evaluator
+Step 12: Create instance of inference method.
+multiprocessing.cpu_count()  24
+population_size  120
+keep_fraction  0.6
+worst_keep  72
+jiggle number of samples  48
+Initialising Sampling Method
+Initialising population
+Applying boundaries or prior to Theta num  0
+Using boundaries  [0.025, 0.06]
+Applying boundaries or prior to Theta num  1
+Using boundaries  [0.1, 0.19]
+Applying boundaries or prior to Theta num  2
+Using boundaries  [0.07, 0.15]
+Finished initialising population
+Saved geometry before inference in  /data/Cardiac-Digital-Twin/cardiac-data/meta_data
+/results_test/personalisation_data/sb4301/qrs_stepFunction/Jun_2026/checkpoint/
+Saved hyperparameter:  /data/Cardiac-Digital-Twin/cardiac-data/meta_data/results_test
+/personalisation_data/sb4301/qrs_stepFunction/Jun_2026/sb4301_coarse1500cm_hyperparam
+eter.txt
+unfinished_theta_result_file_name does not exist:  /data/Cardiac-Digital-Twin/cardiac
+-data/meta_data/results_test/personalisation_data/sb4301/qrs_stepFunction/Jun_2026/un
+finished_process/sb4301_coarse1500cm_personalisation_theta_population.csv
+Start sampling ...
+Inference iteration: 0  |  Elapsed time 0.0 hours, out of 20.0   |   Time remaining:
+20.0
+nb_mcmc_moves  3
+nb_unique  118  , unique_lim_nb  60
+cuttoff_discrepancy  115.2294353963622  , desired_discrepancy  1.0
+best discrepancy  8.635428027613521
+Visualise at iteration  0
+/data/Cardiac-Digital-Twin/src/ecg_functions.py:935: UserWarning: This function is ou
+tdated! Use the one in preprocessing_functinos.py instead
+  warn('This function is outdated! Use the one in preprocessing_functinos.py instead'
+)
+Best discrepancy value:  8.635428027613521
+Inference iteration: 1  |  Elapsed time 0.0 hours, out of 20.0   |   Time remaining:
+20.0
+nb_mcmc_moves  3
+nb_unique  115  , unique_lim_nb  60
+cuttoff_discrepancy  83.22897650491771  , desired_discrepancy  1.0
+best discrepancy  8.635428027613521
+Inference iteration: 2  |  Elapsed time 0.1 hours, out of 20.0   |   Time remaining:
+19.9
+nb_mcmc_moves  3
+nb_unique  113  , unique_lim_nb  60
+cuttoff_discrepancy  65.38746976777442  , desired_discrepancy  1.0
+best discrepancy  7.966350629688307
+Inference iteration: 3  |  Elapsed time 0.1 hours, out of 20.0   |   Time remaining:
+19.9
+nb_mcmc_moves  5
+nb_unique  114  , unique_lim_nb  60
+cuttoff_discrepancy  54.34727399094415  , desired_discrepancy  1.0
+best discrepancy  7.966350629688307
+Inference iteration: 4  |  Elapsed time 0.1 hours, out of 20.0   |   Time remaining:
+19.9
+nb_mcmc_moves  6
+nb_unique  114  , unique_lim_nb  60
+cuttoff_discrepancy  44.40680050449028  , desired_discrepancy  1.0
+best discrepancy  4.826316858584753
+Inference iteration: 5  |  Elapsed time 0.2 hours, out of 20.0   |   Time remaining:
+19.8
+nb_mcmc_moves  7
+nb_unique  112  , unique_lim_nb  60
+cuttoff_discrepancy  37.23425351489009  , desired_discrepancy  1.0
+best discrepancy  4.826316858584753
+Inference iteration: 6  |  Elapsed time 0.2 hours, out of 20.0   |   Time remaining:
+19.8
+nb_mcmc_moves  11
+nb_unique  114  , unique_lim_nb  60
+cuttoff_discrepancy  29.598238056252764  , desired_discrepancy  1.0
+best discrepancy  4.826316858584753
+Inference iteration: 7  |  Elapsed time 0.3 hours, out of 20.0   |   Time remaining:
+19.7
+nb_mcmc_moves  11
+nb_unique  113  , unique_lim_nb  60
+cuttoff_discrepancy  23.30217988603057  , desired_discrepancy  1.0
+best discrepancy  2.755055196334941
+Inference iteration: 8  |  Elapsed time 0.4 hours, out of 20.0   |   Time remaining:
+19.6
+nb_mcmc_moves  8
+nb_unique  112  , unique_lim_nb  60
+cuttoff_discrepancy  16.5027527647359  , desired_discrepancy  1.0
+best discrepancy  2.755055196334941
+Inference iteration: 9  |  Elapsed time 0.4 hours, out of 20.0   |   Time remaining:
+19.6
+nb_mcmc_moves  9
+nb_unique  113  , unique_lim_nb  60
+cuttoff_discrepancy  13.34627288753513  , desired_discrepancy  1.0
+best discrepancy  2.755055196334941
+Inference iteration: 10  |  Elapsed time 0.5 hours, out of 20.0   |   Time remaining:
+ 19.5
+nb_mcmc_moves  11
+nb_unique  116  , unique_lim_nb  60
+cuttoff_discrepancy  10.421452572488231  , desired_discrepancy  1.0
+best discrepancy  1.867273874011314
+Inference iteration: 11  |  Elapsed time 0.6 hours, out of 20.0   |   Time remaining:
+ 19.4
+nb_mcmc_moves  13
+nb_unique  115  , unique_lim_nb  60
+cuttoff_discrepancy  8.753823675272914  , desired_discrepancy  1.0
+best discrepancy  1.867273874011314
+Inference iteration: 12  |  Elapsed time 0.7 hours, out of 20.0   |   Time remaining:
+ 19.3
+nb_mcmc_moves  15
+nb_unique  111  , unique_lim_nb  60
+cuttoff_discrepancy  7.048453036656434  , desired_discrepancy  1.0
+best discrepancy  1.867273874011314
+Inference iteration: 13  |  Elapsed time 0.8 hours, out of 20.0   |   Time remaining:
+ 19.2
+nb_mcmc_moves  17
+nb_unique  110  , unique_lim_nb  60
+cuttoff_discrepancy  5.931030265922919  , desired_discrepancy  1.0
+best discrepancy  1.867273874011314
+Inference iteration: 14  |  Elapsed time 0.9 hours, out of 20.0   |   Time remaining:
+ 19.1
+nb_mcmc_moves  35
+nb_unique  113  , unique_lim_nb  60
+cuttoff_discrepancy  4.845466856472573  , desired_discrepancy  1.0
+best discrepancy  1.8399071937503881
+Inference iteration: 15  |  Elapsed time 1.1 hours, out of 20.0   |   Time remaining:
+ 18.9
+nb_mcmc_moves  23
+nb_unique  117  , unique_lim_nb  60
+cuttoff_discrepancy  4.240419961747175  , desired_discrepancy  1.0
+best discrepancy  1.5205491166994425
+Inference iteration: 16  |  Elapsed time 1.3 hours, out of 20.0   |   Time remaining:
+ 18.7
+nb_mcmc_moves  28
+nb_unique  107  , unique_lim_nb  60
+cuttoff_discrepancy  3.3440430983335805  , desired_discrepancy  1.0
+best discrepancy  1.2724822468938828
+Inference iteration: 17  |  Elapsed time 1.5 hours, out of 20.0   |   Time remaining:
+ 18.5
+nb_mcmc_moves  28
+nb_unique  105  , unique_lim_nb  60
+cuttoff_discrepancy  2.77502208922763  , desired_discrepancy  1.0
+best discrepancy  1.2643607906975756
+Inference iteration: 18  |  Elapsed time 1.6 hours, out of 20.0   |   Time remaining:
+ 18.4
+nb_mcmc_moves  23
+nb_unique  101  , unique_lim_nb  60
+cuttoff_discrepancy  2.4496171717213038  , desired_discrepancy  1.0
+best discrepancy  1.2643607906975756
+Inference iteration: 19  |  Elapsed time 1.8 hours, out of 20.0   |   Time remaining:
+ 18.2
+nb_mcmc_moves  28
+nb_unique  106  , unique_lim_nb  60
+cuttoff_discrepancy  2.202874917471429  , desired_discrepancy  1.0
+best discrepancy  1.0369216265201993
+Inference iteration: 20  |  Elapsed time 2.0 hours, out of 20.0   |   Time remaining:
+ 18.0
+nb_mcmc_moves  47
+nb_unique  109  , unique_lim_nb  60
+cuttoff_discrepancy  2.052149321045712  , desired_discrepancy  1.0
+best discrepancy  1.0369216265201993
+Inference iteration: 21  |  Elapsed time 2.3 hours, out of 20.0   |   Time remaining:
+ 17.7
+nb_mcmc_moves  50
+nb_unique  112  , unique_lim_nb  60
+cuttoff_discrepancy  1.9417962663888853  , desired_discrepancy  1.0
+best discrepancy  0.9969976501990298
+Inference iteration: 22  |  Elapsed time 2.7 hours, out of 20.0   |   Time remaining:
+ 17.3
+nb_mcmc_moves  50
+nb_unique  106  , unique_lim_nb  60
+cuttoff_discrepancy  1.8286536674726128  , desired_discrepancy  1.0
+best discrepancy  0.7833955875972669
+Inference iteration: 23  |  Elapsed time 3.0 hours, out of 20.0   |   Time remaining:
+ 17.0
+nb_mcmc_moves  28
+nb_unique  107  , unique_lim_nb  60
+cuttoff_discrepancy  1.7452976059260354  , desired_discrepancy  1.0
+best discrepancy  0.7211610767358942
+Inference iteration: 24  |  Elapsed time 3.2 hours, out of 20.0   |   Time remaining:
+ 16.8
+nb_mcmc_moves  35
+nb_unique  114  , unique_lim_nb  60
+cuttoff_discrepancy  1.5836917165262419  , desired_discrepancy  1.0
+best discrepancy  0.7211610767358942
+Inference iteration: 25  |  Elapsed time 3.4 hours, out of 20.0   |   Time remaining:
+ 16.6
+nb_mcmc_moves  35
+nb_unique  112  , unique_lim_nb  60
+cuttoff_discrepancy  1.3719910513498967  , desired_discrepancy  1.0
+best discrepancy  0.6335422998386622
+Inference iteration: 26  |  Elapsed time 3.7 hours, out of 20.0   |   Time remaining:
+ 16.3
+nb_mcmc_moves  13
+nb_unique  112  , unique_lim_nb  60
+cuttoff_discrepancy  1.2511423487669875  , desired_discrepancy  1.0
+best discrepancy  0.6335422998386622
+Inference iteration: 27  |  Elapsed time 3.8 hours, out of 20.0   |   Time remaining:
+ 16.2
+nb_mcmc_moves  20
+nb_unique  112  , unique_lim_nb  60
+cuttoff_discrepancy  1.1300738452573198  , desired_discrepancy  1.0
+best discrepancy  0.6335422998386622
+Inference iteration: 28  |  Elapsed time 3.9 hours, out of 20.0   |   Time remaining:
+ 16.1
+nb_mcmc_moves  13
+nb_unique  105  , unique_lim_nb  60
+cuttoff_discrepancy  1.0277007787518921  , desired_discrepancy  1.0
+best discrepancy  0.5828727516490284
+Inference iteration: 29  |  Elapsed time 4.0 hours, out of 20.0   |   Time remaining:
+ 16.0
+nb_mcmc_moves  10
+nb_unique  107  , unique_lim_nb  60
+cuttoff_discrepancy  0.9640936676828068  , desired_discrepancy  1.0
+best discrepancy  0.5749782774488058
+(nb_unique < unique_lim_nb)  False
+nb_unique  107  , unique_lim_nb  60
+(cuttoff_discrepancy < desired_discrepancy)  True
+cuttoff_discrepancy  0.9640936676828068  , desired_discrepancy  1.0
+((time.time() - inference_start_time) / 3600 > max_sampling_time)  False
+((time.time() - inference_start_time) / 3600:  4.092471858064334
+Step 14: Save the inference results.
+Saved inferred population theta:  /data/Cardiac-Digital-Twin/cardiac-data/meta_data/r
+esults_test/personalisation_data/sb4301/qrs_stepFunction/Jun_2026/sb4301_coarse1500cm
+_personalisation_theta_population.csv
+Saved inferred population parameter:  /data/Cardiac-Digital-Twin/cardiac-data/meta_da
+ta/results_test/personalisation_data/sb4301/qrs_stepFunction/Jun_2026/sb4301_coarse15
+00cm_personalisation_parameter_population.csv
+END
+sysop@uni-be-03:/data/Cardiac-Digital-Twin/src$
+

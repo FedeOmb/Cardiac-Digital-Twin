@@ -1,4 +1,5 @@
 import os
+import sys
 
 import math
 import numpy as np
@@ -844,4 +845,31 @@ def read_csv_field(data_dir, file_name_tag):
         data_list.append(np.loadtxt(data_dir + filename, delimiter=',', dtype=float))
     return data_list
 
+
+# class to both save inference log to file and visualise it in the notebook
+
+class Tee:
+    def __init__(self, filename, mode="a"):
+        parent_dir = os.path.dirname(os.path.abspath(filename))
+        if parent_dir:
+            os.makedirs(parent_dir, exist_ok=True)
+        self.file = open(filename, mode)
+        self.stdout = sys.stdout
+        
+    def write(self, data):
+        self.stdout.write(data)
+        self.file.write(data)
+        self.flush()
+
+    def flush(self):
+        self.stdout.flush()
+        self.file.flush()
+
+    def __enter__(self):
+        sys.stdout = self
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        sys.stdout = self.stdout
+        self.file.close()
 # EOF
